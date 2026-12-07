@@ -89,7 +89,7 @@ Agent 会自己克隆、放对位置、检查 ffmpeg/Python/edge-tts，缺什么
 | **变速** | `scripts/post_process.py --speed 1.2` | 音画同步加速/放慢，0.1–10 倍都能处理 |
 | **音量归一** | `scripts/post_process.py --normalize` | 统一到 -16 LUFS，告别忽大忽小 |
 | **去首尾静音** | `scripts/post_process.py --trim-edges` | 剪掉开头结尾的空场 |
-| **删语气词（嗯/啊/那个）** | `scripts/remove_fillers.py --auto` | 词级时间戳定位语气词，切掉并保持音画同步 |
+| **删语气词（嗯/啊/那个）** | `scripts/remove_fillers.py` | 零安装：用 Agent 转写的字幕删（`--srt`）或手动标时间（`--cut`）；装 `faster-whisper` 可全自动 |
 | **封面** | C 档 Seedream 生图 | 竖版 3:4 / 横版 4:3，可指定画面文字 |
 | **发布文案** | 内置 | 标题、简介、话题、AI 声明提醒 |
 
@@ -103,27 +103,40 @@ Agent 会自己克隆、放对位置、检查 ffmpeg/Python/edge-tts，缺什么
 | **你自己录口播** | A 档，Agent 内置转写自动生成带时间戳的字幕 |
 | **时长对齐** | `scripts/check_timing.py`，语音超槽位会报警 |
 
-### 删语气词（像剪映那样自动识别）
+### 删语气词
+
+**不需要额外安装**，两种零依赖方式：
 
 ```bash
-# 全自动：识别"嗯/啊/呃/额…"并切掉，音画同步
-python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto
-
-# 指定语气词表（默认偏保守，不含"那个/这个"这类可能当实词的）
-python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --words "那个,就是说"
-
-# 已有 SRT 时，删"整行都是语气词"的行
+# 方式一（推荐）：让 Agent 先把音频转成字幕，再删"整行都是语气词"的行
+#   —— Agent 自带语音转写，转出 subs.srt 后：
 python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --srt subs.srt
 
-# 手动指定时间段
+# 方式二：你看着视频，手动指定要删的时间段
 python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --cut "1.2-1.8,5.0-5.4"
 ```
 
-`--auto` 需要 `pip install faster-whisper`（首次会下载模型）。它用词级时间戳精确定位语气词，不是靠字数猜。
+**可选增强**：装了 `faster-whisper` 就能全自动、词级定位（最准）：
+
+```bash
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto
+# 指定词表（默认偏保守，不含"那个/这个"这类可能当实词的）
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --words "那个,就是说"
+```
+
+### 删语气词的三种"定位"方式
+
+删语气词 = **定位**（哪一秒）+ **剪切**（脚本已会）。定位有三条路：
+
+| 方式 | 要不要装 | 精度 | 说明 |
+|---|---|---|---|
+| `--srt` | **零安装** | 行级 | Agent 转写出字幕，脚本读字幕时间戳 |
+| `--cut` | **零安装** | 取决于你 | 手动标时间段 |
+| `--auto` | 装 `faster-whisper` | 词级，最准 | 可选增强，非必需 |
 
 ### 做不到的（如实说）
 
-- **语气词识别依赖语音转写**：`--auto` 要装 `faster-whisper`；没装时可用 `--srt`（需先转写）或 `--cut`（手动时间段）。
+- **`--auto` 全自动模式需要 `faster-whisper`**；不装也能用 `--srt` / `--cut` 完成删语气词。
 - **不做智能卡点、不自动配乐、不做复杂转场特效。** 它是"干净利落的产品演示"路线，不是花哨剪辑。
 - **不生成画面内容**——画面来自你的录屏/截图，封面才用 AI 生图。
 
