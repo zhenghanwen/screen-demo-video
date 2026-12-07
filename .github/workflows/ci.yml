@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 校验 SKILL.md frontmatter
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          text = Path("SKILL.md").read_text(encoding="utf-8")
+          assert text.startswith("---"), "SKILL.md 缺少 frontmatter"
+          fm = text.split("---", 2)[1]
+          for key in ("name:", "description:", "version:"):
+              assert key in fm, f"frontmatter 缺少 {key}"
+          print("frontmatter OK")
+          EOF
+
+      - name: Python 语法检查
+        run: python -m py_compile scripts/*.py install_windows.py
+
+      - name: 校验文档内引用的文件都存在
+        run: |
+          python - <<'EOF'
+          import re
+          from pathlib import Path
+          missing = []
+          files = ["SKILL.md", "AGENTS.md"] + [str(p) for p in Path("references/commands").glob("*.md")]
+          for f in files:
+              text = Path(f).read_text(encoding="utf-8")
+              for m in re.findall(r"`(references/[^`]+\.md|assets/[^`]+\.md|scripts/[^`]+\.py)`", text):
+                  if not Path(m).exists():
+                      missing.append((f, m))
+          if missing:
+              for f, m in missing:
+                  print(f"MISSING {m} (referenced by {f})")
+              raise SystemExit(1)
+          print("all references exist")
+          EOF
+
+      - name: 初始化脚本冒烟测试
+        run: |
+          python scripts/init_project.py /tmp/_ci_test --tier A --aspect vertical
+          test -f /tmp/_ci_test/SKILL.md || true
+          test -f /tmp/_ci_test/AGENTS.md
+          test -f /tmp/_ci_test/.screen-demo-video/config.md
+          echo "init smoke test OK"

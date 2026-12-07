@@ -1,0 +1,230 @@
+# screen-demo-video
+
+<p align="center">
+  <strong>把一段录屏，变成一条能发布的产品演示视频。</strong><br>
+  不装剪映，不装 PR，不充平台积分。你给素材，AI 干活。
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v3.3.0-orange" alt="Version"></a>
+  <img src="https://img.shields.io/badge/platform-WorkBuddy-6e40c9" alt="Platform">
+  <img src="https://img.shields.io/badge/lang-中文-red" alt="Language">
+</p>
+
+<p align="center">
+  <a href="#-快速开始">快速开始</a> ·
+  <a href="#-五条命令">五条命令</a> ·
+  <a href="#-它是怎么工作的">工作原理</a> ·
+  <a href="#-安装">安装</a> ·
+  <a href="#-常见问题">FAQ</a>
+</p>
+
+---
+
+## 这是什么
+
+一个给 **WorkBuddy** 用的 skill（工作流说明书），不是软件，不需要编译。
+
+它把"做一条产品演示视频"拆成一条命令流水线：
+
+```
+/video-init → 放素材 → /brainstorming-with-docs → /next → /make → 改
+```
+
+每一步都等你确认才往下走，不满意就说一句改——像写代码一样出版本、收反馈、再改。
+
+**全程 0 积分、0 充值、0 平台账号。** 只用你自己的电脑，和（可选的）你自己的 API Key。
+
+---
+
+## 为什么做这个
+
+大多数人做产品演示视频卡在三件事：
+
+1. **不知道从哪下手**——录了屏，但不知道该怎么讲。
+2. **剪不动**——剪映要学，PR 更重，网页工具按积分收费。
+3. **AI 瞎编**——直接让 AI "写个脚本"，它编出一堆你产品里根本没有的功能。
+
+这个 skill 针对这三点：
+- 用 **`/brainstorming-with-docs`** 逼你和 AI 把"这条视频讲什么"聊清楚，再动手。
+- 用 **ffmpeg 命令行** 完成剪辑、字幕、拼片，不打开任何剪辑软件。
+- **只依据你给的真实素材写稿**，素材里没有的标 `【待补素材】`，绝不编。
+
+---
+
+## 五条命令
+
+| 命令 | 什么时候用 | 作用 |
+|---|---|---|
+| `/video-init` | 每个新项目第一件事 | 定档位、画幅，自动检查环境、建好目录 |
+| `/brainstorming-with-docs` | 素材放好后 | 和你反复聊，对齐"这条视频到底讲什么"，产出定稿 |
+| `/next` | 定稿确认后 | 基于定稿生成口播稿，等你确认 |
+| `/make` | 口播稿确认后 | 配音、字幕、合成、拼片、封面 |
+| `/ask-help` | 任何一步不知道干嘛 | 告诉你走到哪、现在该做什么、下一步怎么走 |
+
+> 输 `/init` 也认，等同 `/video-init`。
+
+---
+
+## 目录哲学（一句话）
+
+**`01-素材/` 是你的领地，其余目录是 AI 工作区。**
+
+```
+<项目文件夹>/
+├── 01-素材/            ← 你的：录屏/截图/文档，加 产出/ 放定稿、口播稿、修改记录
+├── 02-配音/            ← AI 的
+├── 03-字幕/
+├── 04-成片/
+├── 05-封面/
+├── 06-归档/
+└── .screen-demo-video/ ← 项目约定 + 进度
+```
+
+**没有"视频原稿"这个概念**——你给的一切都算素材，AI 的中间产物不污染素材区。
+
+---
+
+## 它是怎么工作的
+
+```
+/video-init
+   ↓ 选档位（A/B/C）+ 画幅（9:16 / 16:9），自动查环境、建目录
+你放素材
+   ↓ 把录屏、截图、文档丢进 01-素材/
+/brainstorming-with-docs
+   ↓ 六层追问：给谁看 → 只讲一件事 → 开头钩子 → 结尾 → 调性 → 不能说的
+   ↓ 达成共识，写 01-素材/产出/定稿.md
+/next
+   ↓ 基于定稿写口播稿，一句一画面，写 01-素材/产出/口播稿.md
+/make
+   ↓ 配音 → 字幕 → 合成 → 拼片 → 封面，成片进 04-成片/
+改
+   ↓ 每条修改建议记进 01-素材/产出/修改记录.md，再改，改版不覆盖旧版
+```
+
+### 三档依赖
+
+| 档 | 需要装 | 适合谁 | 花钱吗 |
+|---|---|---|---|
+| **A 只剪视频** | ffmpeg | 自己录口播，走竖版 | 0 元 |
+| **B 剪视频+配音** | ffmpeg + edge-tts | 录屏静音，或不想自己讲 | 0 元 |
+| **C 更好配音** | ffmpeg + arkcli + 火山方舟凭证 | 要固定男声、Seedream 封面 | 用自己额度 |
+
+选完档位，skill 会**真的检查环境**：能自动装的（edge-tts）直接装；装不了的（ffmpeg/arkcli）给你安装地址、要目录，配齐才往下走。
+
+---
+
+## 快速开始
+
+```text
+/video-init
+档位 A，发抖音竖版。
+```
+
+建好目录后：
+
+```text
+1. 把录屏放进 01-素材/录屏/
+2. 输入 /brainstorming-with-docs
+3. 按它的追问回答，直到定稿
+4. /next 出口播稿，确认
+5. /make 出成片
+```
+
+**不知道该干嘛时，永远可以输 `/ask-help`。**
+
+---
+
+## 安装
+
+### 方式一：一键脚本（推荐）
+
+```bash
+# macOS / Linux / Git Bash
+./install.sh
+
+# Windows
+python install_windows.py
+```
+
+脚本会把本仓库同步到 `~/.workbuddy/skills/screen-demo-video/`，然后重启 WorkBuddy 即可。
+
+### 方式二：手动
+
+1. 把整个仓库文件夹复制到：
+   - Windows：`C:\Users\<用户名>\.workbuddy\skills\screen-demo-video\`
+   - macOS/Linux：`~/.workbuddy/skills/screen-demo-video/`
+2. 确认该目录下**直接能看到 `SKILL.md`**
+3. 重启 WorkBuddy
+
+### 依赖安装
+
+| 组件 | 哪些档要 | 怎么装 | 验证 |
+|---|---|---|---|
+| ffmpeg | A/B/C | [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载解压，`bin` 加进 PATH | `ffmpeg -version` |
+| Python | B | [python.org](https://www.python.org/downloads/) 装，勾选 Add to PATH | `python --version` |
+| edge-tts | B | 一般不用手动装，skill 会自动 `pip install` | `edge-tts --version` |
+| arkcli + 凭证 | C | 按火山方舟 Agent Plan 指引 | `arkcli --version` |
+
+**不想配 PATH 也行**：把 `ffmpeg.exe` 所在目录发给 AI 一次即可。
+
+---
+
+## 视频教程
+
+> 待更新：作者会发布「从 0 到 1 做一条产品演示视频」的实操视频，链接放在这里。
+
+---
+
+## 项目结构
+
+```
+screen-demo-video/
+├── SKILL.md                    # 入口：路由到各命令
+├── AGENTS.md                   # 项目上下文（初始化时复制到项目根）
+├── 使用说明.md                  # 面向使用者的完整说明
+├── references/
+│   ├── layout.md               # 单一真相源：目录/状态机/状态卡
+│   ├── commands/               # 五条命令的详细流程
+│   ├── full-workflow.md        # 完整版路线（C 档）
+│   ├── minimal-workflow.md     # 极简版路线（B 档）
+│   ├── vertical-workflow.md    # 竖版路线（A 档）
+│   ├── command-recipes.md      # 常用命令
+│   ├── pitfalls.md             # 踩过的坑
+│   └── lessons-from-skills.md  # 借鉴的外部经验
+├── assets/                     # 模板：定稿/口播稿/修改记录/项目约定等
+├── scripts/                    # init_project / check_deps / tts_batch / mux_subtitle ...
+├── install.sh                  # 一键安装（macOS/Linux）
+└── install_windows.py          # 一键安装（Windows）
+```
+
+---
+
+## 常见问题
+
+**Q：要充钱吗？要积分吗？**
+不要。唯一外部花费是 C 档用你自己的火山方舟额度。
+
+**Q：能不能只给个主题让它自己写？**
+不建议。它就是靠真实素材写稿的，凭空编出来的台词和画面对不上。
+
+**Q：改一版会不会把上一版冲掉？**
+不会。用 `-v2`、`-v3` 命名，旧版都在。
+
+**Q：我只有一条录好的视频，能用吗？**
+能。有人声走 A 档（转写加字幕）；没人声走 B 档（AI 配音）。
+
+**Q：跟剪映 / Pireel 比怎么样？**
+剪映要手动剪，网页工具按积分收费；这个 skill 在你本地用 ffmpeg 跑，不按次扣钱。代价是没有可视化时间线。
+
+---
+
+## 贡献
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。欢迎提 issue、改流程、加路线。
+
+## 许可
+
+[MIT](LICENSE)

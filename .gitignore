@@ -1,0 +1,39 @@
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.python-version
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 视频/音频/字幕产物（本地生成，不入库）
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.srt
+*.ass
+
+# 项目运行产物（用 skill 时在别处生成，这里防误提交）
+.screen-demo-video/
+01-素材/
+02-配音/
+03-字幕/
+04-成片/
+05-封面/
+06-归档/
+
+# 临时文件
+*.log
+*.tmp
