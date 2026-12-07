@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
+  <a href="#-一键安装推荐">一键安装</a> ·
   <a href="#-快速开始">快速开始</a> ·
   <a href="#-五条命令">五条命令</a> ·
   <a href="#-它是怎么工作的">工作原理</a> ·
-  <a href="#-安装">安装</a> ·
   <a href="#-常见问题">FAQ</a>
 </p>
 
@@ -35,6 +35,28 @@
 每一步都等你确认才往下走，不满意就说一句改——像写代码一样出版本、收反馈、再改。
 
 **全程 0 积分、0 充值、0 平台账号。** 只用你自己的电脑，和（可选的）你自己的 API Key。
+
+---
+
+## ⚡ 一键安装（推荐）
+
+**不用下载代码，不用手动复制。** 把你的 Agent（WorkBuddy / Claude Code / Codex / Cursor…）打开，把下面这段话整段复制给它：
+
+```text
+帮我安装这个 Agent skill：
+https://github.com/zhenghanwen/screen-demo-video
+
+请按这个顺序做：
+1. 克隆仓库到你的 skill 目录（WorkBuddy 是 ~/.workbuddy/skills/，Claude Code 是 ~/.claude/skills/，其他 Agent 用它约定的 skill 目录），
+   确保目录下能直接看到 SKILL.md。
+2. 运行 python scripts/check_deps.py --tier B --ensure，检查依赖。
+3. 如果有缺的依赖，告诉我装什么、把目录发给你。
+4. 装好后告诉我，并提示我输入 /video-init 开始。
+```
+
+Agent 会自己克隆、放对位置、检查 ffmpeg/Python/edge-tts，缺什么再告诉你。**装完就能直接用 `/video-init`。**
+
+> 原理：这本质是个"工作流说明书"，Agent 拿到仓库地址就能自己拉下来放到该放的地方。不需要你手动解压、找目录。
 
 ---
 
@@ -137,13 +159,19 @@
 
 ---
 
-## 安装
+## 手动安装（备选）
 
-这是个通用 Agent skill，装法就是**把整个文件夹放到你的 Agent 读 skill 的目录**，然后重启 Agent。下面是常见 Agent 的默认位置。
+如果你不想让 Agent 自己装，或者 Agent 不认 skill 机制，可以手动来。
 
-### 方式一：一键脚本（推荐）
+这是个通用 Agent skill，装法就是**把整个文件夹放到你的 Agent 读 skill 的目录**，然后重启 Agent。
+
+### 方式一：一键脚本
 
 ```bash
+# 先克隆仓库
+git clone https://github.com/zhenghanwen/screen-demo-video.git
+cd screen-demo-video
+
 # macOS / Linux / Git Bash
 ./install.sh
 
@@ -151,9 +179,9 @@
 python install_windows.py
 ```
 
-默认装到 WorkBuddy 的 `~/.workbuddy/skills/screen-demo-video/`。用别的 Agent 时，改脚本里的 `DEST` / `dest` 指向下表对应目录即可。
+默认装到 WorkBuddy 的 `~/.workbuddy/skills/screen-demo-video/`。用别的 Agent 时，加 `--dest <目录>` 指向上表对应位置。
 
-### 方式二：手动
+### 方式二：手动复制
 
 1. 把整个仓库文件夹复制到下表对应目录（目录下要**直接能看到 `SKILL.md`**）。
 2. 重启 Agent。
