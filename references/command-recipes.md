@@ -99,4 +99,22 @@ python scripts/post_process.py --input in.mp4 --output out.mp4 --trim-edges
 python scripts/post_process.py --input in.mp4 --output out.mp4 --trim-edges --speed 1.15 --normalize
 ```
 
-`--speed` 用 setpts + atempo，音画不会不同步。**去中间语气词不靠这个脚本**：按用户给的时间点切片段，再用 `concat_segments.py` 拼回。
+`--speed` 用 setpts + atempo，音画不会不同步。
+
+## 删语气词
+
+```bash
+# 全自动（需 pip install faster-whisper）
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto
+
+# 指定词表
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --words "那个,就是说"
+
+# 从 SRT 删纯语气词行
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --srt subs.srt
+
+# 手动时间段
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --cut "1.2-1.8,5.0-5.4"
+```
+
+原理：求出要删的时间段并集 → 得到保留区间 → 每段 trim 视频+音频 → concat，音画一起切所以同步。

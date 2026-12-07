@@ -89,6 +89,7 @@ Agent 会自己克隆、放对位置、检查 ffmpeg/Python/edge-tts，缺什么
 | **变速** | `scripts/post_process.py --speed 1.2` | 音画同步加速/放慢，0.1–10 倍都能处理 |
 | **音量归一** | `scripts/post_process.py --normalize` | 统一到 -16 LUFS，告别忽大忽小 |
 | **去首尾静音** | `scripts/post_process.py --trim-edges` | 剪掉开头结尾的空场 |
+| **删语气词（嗯/啊/那个）** | `scripts/remove_fillers.py --auto` | 词级时间戳定位语气词，切掉并保持音画同步 |
 | **封面** | C 档 Seedream 生图 | 竖版 3:4 / 横版 4:3，可指定画面文字 |
 | **发布文案** | 内置 | 标题、简介、话题、AI 声明提醒 |
 
@@ -102,9 +103,27 @@ Agent 会自己克隆、放对位置、检查 ffmpeg/Python/edge-tts，缺什么
 | **你自己录口播** | A 档，Agent 内置转写自动生成带时间戳的字幕 |
 | **时长对齐** | `scripts/check_timing.py`，语音超槽位会报警 |
 
+### 删语气词（像剪映那样自动识别）
+
+```bash
+# 全自动：识别"嗯/啊/呃/额…"并切掉，音画同步
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto
+
+# 指定语气词表（默认偏保守，不含"那个/这个"这类可能当实词的）
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --words "那个,就是说"
+
+# 已有 SRT 时，删"整行都是语气词"的行
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --srt subs.srt
+
+# 手动指定时间段
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --cut "1.2-1.8,5.0-5.4"
+```
+
+`--auto` 需要 `pip install faster-whisper`（首次会下载模型）。它用词级时间戳精确定位语气词，不是靠字数猜。
+
 ### 做不到的（如实说）
 
-- **不会 AI 自动识别并删掉"嗯、啊、那个"这类语气词。** 要删只能：① 你标出时间点，按时间轴剪掉；② 重录那句。脚本只做静音段的裁剪。
+- **语气词识别依赖语音转写**：`--auto` 要装 `faster-whisper`；没装时可用 `--srt`（需先转写）或 `--cut`（手动时间段）。
 - **不做智能卡点、不自动配乐、不做复杂转场特效。** 它是"干净利落的产品演示"路线，不是花哨剪辑。
 - **不生成画面内容**——画面来自你的录屏/截图，封面才用 AI 生图。
 

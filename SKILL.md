@@ -75,3 +75,4 @@ agent_created: true
 | `scripts/mux_subtitle.py` | 混音 + 烧字幕 |
 | `scripts/concat_segments.py` | 音频归一化 + 拼片 |
 | `scripts/post_process.py` | 变速 / 音量归一 / 去首尾静音 |
+| `scripts/remove_fillers.py` | 删语气词（`--auto` 词级时间戳 / `--srt` / `--cut`），音画同步 |
