@@ -1,8 +1,8 @@
 # screen-demo-video
 
 <p align="center">
-  <strong>把一段录屏，变成一条能发布的产品演示视频。</strong><br>
-  不装剪映，不装 PR，不充平台积分。你给素材，AI 干活。
+  <strong>AI 剪视频流水线</strong><br>
+  录屏丢进去，成片、字幕、封面、文案出来。
 </p>
 
 <p align="center">
@@ -14,15 +14,11 @@
 
 ---
 
-一个**通用 Agent skill**（工作流说明书），适用于 WorkBuddy、Claude Code、Codex、Cursor 等任何支持 skill / `AGENTS.md` 的 Agent。不是软件，不需要编译。
-
-它把"做一条产品演示视频"拆成一条命令流水线：
-
 ```
 /video-init → 放素材 → /brainstorming-with-docs → /next → /make → 改
 ```
 
-每一步都等你确认才往下走。**全程 0 积分、0 充值、0 平台账号。**
+一条命令流水线，每一步等你确认才往下走。适用于 WorkBuddy、Claude Code、Codex、Cursor 等支持 skill 的 Agent。
 
 ---
 
