@@ -119,10 +119,19 @@ python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --cut "1.2-1.8,
 **可选增强**：装了 `faster-whisper` 就能全自动、词级定位（最准）：
 
 ```bash
-python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto
+# 安装（国内建议加清华镜像）
+python -m pip install faster-whisper -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 首次运行会下载模型；国内建议用镜像
+#   Windows PowerShell:  $env:HF_ENDPOINT="https://hf-mirror.com"
+#   macOS/Linux:         HF_ENDPOINT=https://hf-mirror.com python scripts/remove_fillers.py ...
+python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --model small
+
 # 指定词表（默认偏保守，不含"那个/这个"这类可能当实词的）
 python scripts/remove_fillers.py --input in.mp4 --output out.mp4 --auto --words "那个,就是说"
 ```
+
+> 脚本默认 `--device cpu`，没装 CUDA 也能跑；首次下载 small 模型约 460MB，之后有缓存。
 
 ### 删语气词的三种"定位"方式
 

@@ -15,3 +15,7 @@
 | 场景四说"四个尺寸" | 实际产出是完整拆解 | 按真实产出写"六类收入、收入占比、启动顺序" |
 | ffmpeg PATH | PowerShell 找不到 ffmpeg | 把 `bin` 目录加进 PATH；或由 agent 调用绝对路径 |
 | Python 3.9 安装包 | 3.9.25 无安装包 | 用 3.9.13；新人直接装最新版 |
+| `av 19` 与 faster-whisper 不兼容 | `TypeError: open() got an unexpected keyword argument 'metadata_errors'` | 脚本已用 ffmpeg 自己解码成 numpy，绕开 av |
+| faster-whisper 报 `cublas64_12.dll is not found` | `device="auto"` 误选 CUDA，但没装 CUDA | 加 `--device cpu`（脚本默认已是 cpu） |
+| HuggingFace 下载模型 502 | 国内直连 hf 失败 | 设 `HF_ENDPOINT=https://hf-mirror.com` |
+| 双 Python 环境错位 | `pip install` 装到 A，`python` 跑的是 B | 统一 `python -m pip install`；用 config.md 记录的 Python 绝对路径 |

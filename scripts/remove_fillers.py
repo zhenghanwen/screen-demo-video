@@ -101,18 +101,46 @@ def parse_srt(path):
     return items
 
 
-def transcribe_words(path, model_size, fillers):
+def _decode_audio_16k(path):
+    """用 ffmpeg 解码成 16kHz 单声道 float32 numpy 数组。
+
+    绕开 faster-whisper 内部用 av 解码——某些 av 版本（如 19.x）改了 API，
+    会让 faster-whisper 的 decode_audio 报 metadata_errors 错误。
+    """
+    import numpy as np
+    cmd = [
+        "ffmpeg", "-v", "error", "-i", str(path),
+        "-f", "f32le", "-ac", "1", "-ar", "16000", "-",
+    ]
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit("ffmpeg 解码音频失败：" + r.stderr.decode("utf-8", "replace")[:200])
+    return np.frombuffer(r.stdout, dtype=np.float32)
+
+
+def transcribe_words(path, model_size, fillers, device="cpu"):
     """用 faster-whisper 拿词级时间戳，返回要删的区间。"""
     try:
         from faster_whisper import WhisperModel
     except ImportError:
         raise SystemExit(
-            "未安装 faster-whisper。装它：pip install faster-whisper\n"
+            "未安装 faster-whisper。装它：python -m pip install faster-whisper\n"
             "或改用 --cut / --srt 方式。"
         )
-    print(f"加载模型 {model_size}（首次会下载）...", file=sys.stderr)
-    model = WhisperModel(model_size, device="auto", compute_type="int8")
-    segments, _ = model.transcribe(str(path), language="zh", word_timestamps=True)
+    print(f"加载模型 {model_size}（device={device}，首次会下载）...", file=sys.stderr)
+    try:
+        model = WhisperModel(model_size, device=device, compute_type="int8")
+    except Exception as e:  # noqa: BLE001
+        # 没装 CUDA 时会报 cublas 缺失，自动退回 CPU
+        if device != "cpu":
+            print(f"  {device} 不可用（{e}），改用 cpu", file=sys.stderr)
+            model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        else:
+            raise
+
+    # 自己解码，避免 av 版本不兼容
+    audio = _decode_audio_16k(path)
+    segments, _ = model.transcribe(audio, language="zh", word_timestamps=True)
 
     cuts = []
     for seg in segments:
@@ -180,6 +208,8 @@ def main():
     ap.add_argument("--output", required=True)
     ap.add_argument("--auto", action="store_true", help="用 faster-whisper 自动识别语气词")
     ap.add_argument("--model", default="small", help="whisper 模型，默认 small")
+    ap.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"],
+                    help="推理设备，默认 cpu（没装 CUDA 时别用 cuda）")
     ap.add_argument("--cut", default=None, help='手动时间段，如 "1.2-1.8,5.0-5.4"')
     ap.add_argument("--srt", default=None, help="从 SRT 删纯语气词行")
     ap.add_argument("--words", default=None, help="追加语气词，逗号分隔")
@@ -211,7 +241,7 @@ def main():
         cuts = [(s, e) for s, e, txt in items if is_filler_line(txt, fillers)]
         print(f"SRT 共 {len(items)} 行，其中纯语气词行 {len(cuts)} 行", file=sys.stderr)
     elif args.auto:
-        cuts = transcribe_words(src, args.model, fillers)
+        cuts = transcribe_words(src, args.model, fillers, args.device)
         print(f"识别到语气词 {len(cuts)} 处", file=sys.stderr)
     else:
         raise SystemExit("请指定 --auto / --cut / --srt 之一")
