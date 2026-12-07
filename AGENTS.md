@@ -62,6 +62,13 @@ python scripts/check_deps.py --tier <A/B/C> --ensure --json
 
 要目录：ffmpeg/ffprobe 要 `bin` 目录；**edge-tts 没有独立目录**（在 Python Scripts 里），有 Python 就自动装，没 Python 才要 `python.exe` 路径；arkcli 要可执行文件目录或完整路径。能 `which` 命中的不问用户。
 
+### Python 统一（重要）
+
+一台机器可能有两个 Python（如 WorkBuddy 内置 + 用户自装）。**本项目统一用 config.md 里记录的那个 Python**，调用脚本时用它的绝对路径，避免"装到了 A、跑的是 B"。
+
+- 装包一律用 `python -m pip install xxx`（用同一个解释器），不要裸 `pip install`。
+- 探测逻辑在 `scripts/env_utils.py`，`check_deps.py` 会输出 `python_for_edge_tts`。
+
 ### 建目录
 
 ```bash

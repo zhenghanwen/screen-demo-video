@@ -79,6 +79,17 @@ def detect_deps_block(tier):
             shutil.which(name + ".exe") if os.name == "nt" else None
         )
 
+    # 统一 Python：优先系统里能 import edge_tts 的那个，避免"装 A 跑 B"
+    py = None
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from env_utils import pick_python, python_version
+        py = pick_python(prefer_module="edge_tts" if tier in ("B", "C") else None)
+        py_ver = python_version(py) if py else None
+    except Exception:  # noqa: BLE001
+        py = shutil.which("python") or shutil.which("python3") or sys.executable
+        py_ver = None
+
     lines = []
     need = {"A": ["ffmpeg", "ffprobe"], "B": ["ffmpeg", "ffprobe", "edge-tts"],
             "C": ["ffmpeg", "ffprobe", "edge-tts", "arkcli"]}[tier]
@@ -87,7 +98,6 @@ def detect_deps_block(tier):
     ffprobe_path = where("ffprobe")
     edge_path = where("edge-tts")
     ark_path = where("arkcli")
-    py = shutil.which("python") or shutil.which("python3") or sys.executable
 
     def line(label, path, applicable=True):
         if not applicable:
@@ -100,7 +110,11 @@ def detect_deps_block(tier):
     lines.append(line("ffprobe", ffprobe_path))
     lines.append(line("edge-tts", edge_path, tier in ("B", "C")))
     lines.append(line("arkcli + 凭证", ark_path, tier == "C"))
-    lines.append(line("Python", py, tier in ("B", "C")))
+    if py:
+        ver = f"（{py_ver}）" if py_ver else ""
+        lines.append(f"- Python（本项目统一使用，调用脚本请用这个绝对路径）：{py}{ver}")
+    else:
+        lines.append("- Python：缺")
 
     missing = [n for n in need if not where(n)]
     lines.append(f"- 环境自检：{'ok' if not missing else 'manual_required（缺 ' + ', '.join(missing) + '）'}")

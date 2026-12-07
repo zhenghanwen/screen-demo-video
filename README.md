@@ -327,6 +327,21 @@ python install_windows.py
 
 **不想配 PATH 也行**：把 `ffmpeg.exe` 所在目录发给 AI 一次即可。
 
+### 关于多个 Python（重要）
+
+一台机器上常有两个 Python：Agent 自带的（如 WorkBuddy 内置 3.13）和你自己装的（如 3.14）。**skill 会自动选"装了 edge-tts 的那个"**，并把绝对路径记进项目配置 `.screen-demo-video/config.md`，后续都用它。
+
+如果你手动装包，**统一用 `python -m pip install xxx`**（而不是裸 `pip install`）——它保证装进和运行同一个解释器，避免"装到了 A、跑的是 B"。
+
+验证是否错位：
+
+```bash
+python -c "import sys; print(sys.executable)"
+python -m pip --version
+```
+
+两条路径前缀一致，就没问题。
+
 ---
 
 ## 视频教程

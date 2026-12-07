@@ -97,18 +97,24 @@ def _version(name, path):
     return None
 
 
-def _find_python():
-    """找一个可用的 python 解释器（优先系统，其次当前）。"""
-    cands = []
-    if shutil.which("python"):
-        cands.append(shutil.which("python"))
-    if shutil.which("python3"):
-        cands.append(shutil.which("python3"))
-    cands.append(sys.executable)
-    for c in cands:
-        if c and Path(c).exists():
-            return c
-    return None
+def _find_python(prefer_module=None):
+    """挑解释器：优先系统 Python / 含指定模块的，内置兜底。见 env_utils。"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from env_utils import pick_python
+        return pick_python(prefer_module)
+    except Exception:  # noqa: BLE001
+        # 兜底：老逻辑
+        cands = []
+        if shutil.which("python"):
+            cands.append(shutil.which("python"))
+        if shutil.which("python3"):
+            cands.append(shutil.which("python3"))
+        cands.append(sys.executable)
+        for c in cands:
+            if c and Path(c).exists():
+                return c
+        return None
 
 
 def detect(name):
@@ -153,6 +159,7 @@ def try_install_edge_tts():
     py = _find_python()
     if not py:
         return False, "没找到 Python，无法自动安装 edge-tts；请先安装 Python（勾选 Add to PATH）"
+    # 用 python -m pip，保证装进"当前这个 python"，避免环境错位
     code, text = _run([py, "-m", "pip", "install", "--upgrade", "edge-tts"])
     if code == 0:
         return True, f"已用 {py} 安装 edge-tts"
@@ -209,6 +216,7 @@ def main():
         "manual_missing": [r["name"] for r in manual_missing],
         "notes": installed_notes,
         "python": _find_python(),
+        "python_for_edge_tts": _find_python(prefer_module="edge_tts"),
     }
 
     if args.json:
@@ -217,6 +225,9 @@ def main():
 
     # 人读输出
     print(f"档位: {args.tier or '全部'}")
+    py_used = _find_python(prefer_module="edge_tts")
+    if py_used:
+        print(f"Python（统一使用）: {py_used}")
     print("依赖检查:")
     for r in results:
         if r["found"]:
