@@ -40,6 +40,8 @@ jobs:
           for f in files:
               text = Path(f).read_text(encoding="utf-8")
               for m in re.findall(r"`(references/[^`]+\.md|assets/[^`]+\.md|scripts/[^`]+\.py)`", text):
+                  if "*" in m:
+                      continue
                   if not Path(m).exists():
                       missing.append((f, m))
           if missing:
