@@ -82,3 +82,21 @@ ffmpeg -i 成片.mp4 -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_
 ```
 
 目标：均值约 -20dB，峰值 -3～-5dB。
+
+## 后期处理（变速 / 归一 / 去首尾静音）
+
+```bash
+# 1.2 倍速（音画同步）
+python scripts/post_process.py --input in.mp4 --output out.mp4 --speed 1.2
+
+# 音量归一（-16 LUFS）
+python scripts/post_process.py --input in.mp4 --output out.mp4 --normalize
+
+# 去首尾静音
+python scripts/post_process.py --input in.mp4 --output out.mp4 --trim-edges
+
+# 组合
+python scripts/post_process.py --input in.mp4 --output out.mp4 --trim-edges --speed 1.15 --normalize
+```
+
+`--speed` 用 setpts + atempo，音画不会不同步。**去中间语气词不靠这个脚本**：按用户给的时间点切片段，再用 `concat_segments.py` 拼回。

@@ -74,3 +74,4 @@ agent_created: true
 | `scripts/check_timing.py` | 语音时长超槽位报警 |
 | `scripts/mux_subtitle.py` | 混音 + 烧字幕 |
 | `scripts/concat_segments.py` | 音频归一化 + 拼片 |
+| `scripts/post_process.py` | 变速 / 音量归一 / 去首尾静音 |
