@@ -20,10 +20,10 @@ python scripts/check_deps.py --tier B --ensure --json
 
 不需要火山方舟账号、API Key、arkcli、Seedream、Pillow、Playwright。
 
-**注意 Python 环境**：用户安装版 Python 与 WorkBuddy 内置 Python 是两个环境。若 `edge-tts` 装在系统 Python（如 `C:\Users\zheng\AppData\Local\Programs\Python\Python314`），跑 `add_voice.py` 这类需要 `import edge_tts` 的脚本时，必须用该 Python 的绝对路径；命令行 `edge-tts` 命令本身可直接使用。两个办法二选一：
+**注意 Python 环境**：系统 Python 与 Agent 自带的 Python 可能是两个环境。若 `edge-tts` 装在系统 Python（如 `C:\Users\zheng\AppData\Local\Programs\Python\Python314`），跑 `add_voice.py` 这类需要 `import edge_tts` 的脚本时，必须用该 Python 的绝对路径；命令行 `edge-tts` 命令本身可直接使用。两个办法二选一：
 
 1. 用系统 Python 跑脚本：`"C:\Users\zheng\AppData\Local\Programs\Python\Python314\python.exe" add_voice.py`
-2. 也给 WorkBuddy 内置 Python 装一份：`python -m pip install edge-tts`
+2. 也给 Agent 自带 Python 装一份：`python -m pip install edge-tts`
 
 ## 音色
 

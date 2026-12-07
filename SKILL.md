@@ -1,6 +1,6 @@
 ---
 name: screen-demo-video
-description: 制作产品演示短视频。把录屏/截图/文档做成可发布的演示视频。一条命令流水线：/video-init 初始化 → 用户放素材到 01-素材/ → /brainstorming-with-docs 对齐定稿 → /next 出口播稿 → /make 制作。用户侧产出（定稿、口播稿、修改记录）都在 01-素材/产出/；写稿依据真实素材，不凭空编；每出一版进 REVIEW，修改记入修改记录再迭代。卡住用 /ask-help。
+description: 制作产品演示短视频。把录屏/截图/文档做成可发布的演示视频。通用 Agent skill，适用于 WorkBuddy、Claude Code、Codex、Cursor 等支持 skill 的 Agent。一条命令流水线：/video-init 初始化 → 用户放素材到 01-素材/ → /brainstorming-with-docs 对齐定稿 → /next 出口播稿 → /make 制作。用户侧产出（定稿、口播稿、修改记录）都在 01-素材/产出/；写稿依据真实素材，不凭空编；每出一版进 REVIEW，修改记入修改记录再迭代。卡住用 /ask-help。
 version: 3.3.0
 agent_created: true
 ---

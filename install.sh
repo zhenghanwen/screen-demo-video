@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
-# 把本仓库安装/更新到 ~/.workbuddy/skills/screen-demo-video
+# 把本仓库安装/更新到 Agent 的 skill 目录（默认 WorkBuddy）
 # 用法:
-#   ./install.sh            # 安装或更新
-#   ./install.sh --force    # 目标已存在也覆盖（会先备份）
+#   ./install.sh                       # 装到 ~/.workbuddy/skills/
+#   ./install.sh --dest <目录>         # 装到其它 Agent 的 skill 目录
+#   ./install.sh --force               # 目标已存在也覆盖（会先备份）
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${HOME}/.workbuddy/skills/screen-demo-video"
 FORCE=0
 
-for arg in "$@"; do
-  case "$arg" in
-    --force) FORCE=1 ;;
-    *) echo "未知参数: $arg"; exit 2 ;;
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --force) FORCE=1; shift ;;
+    --dest) DEST="$2"; shift 2 ;;
+    *) echo "未知参数: $1"; exit 2 ;;
   esac
 done
 
@@ -48,4 +50,4 @@ fi
 
 echo "✓ 已安装到：$DEST"
 echo "  确认目录下能看到 SKILL.md：$([ -f "$DEST/SKILL.md" ] && echo 是 || echo 否)"
-echo "  下一步：重启 WorkBuddy，然后输入 /video-init"
+echo "  下一步：重启你的 Agent，然后输入 /video-init"

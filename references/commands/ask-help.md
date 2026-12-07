@@ -48,11 +48,11 @@
 
 | 用户问 | AI 回答要点 |
 |---|---|
-| A 档只要 ffmpeg 吗 | 是。你自己录口播，WorkBuddy 内置转写生成字幕，不需要配音工具 |
+| A 档只要 ffmpeg 吗 | 是。你自己录口播，Agent 内置转写生成字幕，不需要配音工具 |
 | B 档为什么要 edge-tts | 文字转语音的 Python 包，免费、不需要 API Key；AI 配音要用 |
 | C 档为什么要 arkcli + Agent Plan | 火山方舟的配音与生图通道，能拿固定男声；需要凭证 |
-| 为什么要装 ffmpeg | 负责烧字幕、混音、拼片；WorkBuddy 不自带 |
-| 为什么要装 Python | WorkBuddy 自带一个；B 档的 edge-tts 装在系统 Python 上即可 |
+| 为什么要装 ffmpeg | 负责烧字幕、混音、拼片；Agent 环境不自带 |
+| 为什么要装 Python | B 档的 edge-tts 需要 Python，用系统 Python 装一份即可 |
 | 什么是 C 档 | 固定男声 + Seedream 封面，音色和前面视频一致 |
 | 什么是 B 档 | edge-tts 配音，无 API Key，适合给别人用 |
 | 什么是 A 档 | 你自己录口播，9:16 竖版为主，不等待 AI 配音 |

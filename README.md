@@ -8,7 +8,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v3.3.0-orange" alt="Version"></a>
-  <img src="https://img.shields.io/badge/platform-WorkBuddy-6e40c9" alt="Platform">
+  <img src="https://img.shields.io/badge/platform-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6e40c9" alt="Platform">
   <img src="https://img.shields.io/badge/lang-中文-red" alt="Language">
 </p>
 
@@ -24,7 +24,7 @@
 
 ## 这是什么
 
-一个给 **WorkBuddy** 用的 skill（工作流说明书），不是软件，不需要编译。
+一个**通用 Agent skill**（工作流说明书），适用于 WorkBuddy、Claude Code、Codex、Cursor 等任何支持 skill / `AGENTS.md` 的 Agent。它不是软件，不需要编译。
 
 它把"做一条产品演示视频"拆成一条命令流水线：
 
@@ -139,6 +139,8 @@
 
 ## 安装
 
+这是个通用 Agent skill，装法就是**把整个文件夹放到你的 Agent 读 skill 的目录**，然后重启 Agent。下面是常见 Agent 的默认位置。
+
 ### 方式一：一键脚本（推荐）
 
 ```bash
@@ -149,15 +151,22 @@
 python install_windows.py
 ```
 
-脚本会把本仓库同步到 `~/.workbuddy/skills/screen-demo-video/`，然后重启 WorkBuddy 即可。
+默认装到 WorkBuddy 的 `~/.workbuddy/skills/screen-demo-video/`。用别的 Agent 时，改脚本里的 `DEST` / `dest` 指向下表对应目录即可。
 
 ### 方式二：手动
 
-1. 把整个仓库文件夹复制到：
-   - Windows：`C:\Users\<用户名>\.workbuddy\skills\screen-demo-video\`
-   - macOS/Linux：`~/.workbuddy/skills/screen-demo-video/`
-2. 确认该目录下**直接能看到 `SKILL.md`**
-3. 重启 WorkBuddy
+1. 把整个仓库文件夹复制到下表对应目录（目录下要**直接能看到 `SKILL.md`**）。
+2. 重启 Agent。
+
+| Agent | skill 目录 |
+|---|---|
+| WorkBuddy | `~/.workbuddy/skills/screen-demo-video/`（Windows：`C:\Users\<用户名>\.workbuddy\skills\...`） |
+| Claude Code | `~/.claude/skills/screen-demo-video/` |
+| Codex | 项目内 `skills/screen-demo-video/`，或你的 Codex skill 目录 |
+| Cursor | 项目内 `.cursor/rules/`（或作为 `AGENTS.md` 引用） |
+| 其他 | 放到该 Agent 约定的 skill / rules 目录 |
+
+> 不认 skill 机制的 Agent 也能用：把 `SKILL.md` 内容并入项目根的 `AGENTS.md`，或直接让 Agent 读 `SKILL.md` 作为工作流说明书。
 
 ### 依赖安装
 
