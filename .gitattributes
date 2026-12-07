@@ -1,0 +1,7 @@
+# 统一换行符，避免 Windows 提交时反复出现 LF/CRLF 警告
+* text=auto eol=lf
+
+# 脚本保持 LF，Windows 才能正确识别 shebang
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
