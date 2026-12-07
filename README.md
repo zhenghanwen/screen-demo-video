@@ -331,8 +331,12 @@ python install_windows.py
 |---|---|---|---|
 | ffmpeg | A/B/C | [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载解压，`bin` 加进 PATH | `ffmpeg -version` |
 | Python | B | [python.org](https://www.python.org/downloads/) 装，勾选 Add to PATH | `python --version` |
-| edge-tts | B | 一般不用手动装，skill 会自动 `pip install` | `edge-tts --version` |
+| edge-tts | B | 一般不用手动装，skill 会自动 `python -m pip install edge-tts` | `edge-tts --version` |
 | arkcli + 凭证 | C | 按火山方舟 Agent Plan 指引 | `arkcli --version` |
+| **faster-whisper** | 可选（删语气词全自动） | `python -m pip install faster-whisper -i https://pypi.tuna.tsinghua.edu.cn/simple` | `python -c "import faster_whisper"` |
+
+> **faster-whisper 是可选的**：不装也能用 `--srt` / `--cut` 删语气词。装了才能 `--auto` 全自动。
+> 首次运行会下载模型（small 约 460MB），国内需设镜像：`$env:HF_ENDPOINT="https://hf-mirror.com"`（PowerShell）。
 
 **不想配 PATH 也行**：把 `ffmpeg.exe` 所在目录发给 AI 一次即可。
 

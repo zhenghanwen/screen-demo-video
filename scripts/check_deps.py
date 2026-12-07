@@ -20,7 +20,6 @@
 """
 
 import argparse
-import importlib.util
 import json
 import os
 import shutil
@@ -65,6 +64,16 @@ TOOL_INFO = {
         "desc": "火山方舟配音与生图通道，C 档固定男声用",
         "install": "按火山方舟 Agent Plan 指引安装 arkcli 并配置凭证",
         "ask_dir": "arkcli 可执行文件所在目录，或直接给 arkcli 的完整路径",
+    },
+    "faster-whisper": {
+        "kind": "python-pkg",
+        "auto_installable": True,
+        "optional": True,
+        "desc": "删语气词全自动模式（--auto）用；不装可用 --srt/--cut 替代",
+        "install": "python -m pip install faster-whisper -i https://pypi.tuna.tsinghua.edu.cn/simple",
+        "ask_dir": "faster-whisper 装在 Python 里，不需要目录；保证用的 Python 对即可",
+        "pip_name": "faster-whisper",
+        "module": "faster_whisper",
     },
 }
 
@@ -117,13 +126,25 @@ def _find_python(prefer_module=None):
         return None
 
 
+def _module_in_python(py, module):
+    """用指定解释器检查模块是否可导入。"""
+    if not py:
+        return False
+    code, _ = _run([py, "-c", f"import {module}"])
+    return code == 0
+
+
 def detect(name):
     """返回 dict: found, path, version, detail。"""
     info = TOOL_INFO.get(name, {})
     if info.get("kind") == "python-pkg":
-        # 优先 CLI，其次当前解释器模块，其次任意 python 的模块
-        cli = shutil.which("edge-tts") or shutil.which("edge-tts.exe")
-        module_ok = importlib.util.find_spec(info["module"]) is not None
+        module = info["module"]
+        # 用"统一 Python"检测，而不是当前解释器（可能是内置 3.13）
+        py = _find_python(prefer_module=module) or _find_python()
+        module_ok = _module_in_python(py, module)
+        cli = None
+        if info.get("pip_name") == "edge-tts":
+            cli = shutil.which("edge-tts") or shutil.which("edge-tts.exe")
         if cli:
             return {
                 "name": name, "found": True, "path": cli,
@@ -134,11 +155,13 @@ def detect(name):
             return {
                 "name": name, "found": True, "path": None,
                 "version": None, "how": "module",
-                "detail": "当前 Python 有 edge_tts 模块，但没有 edge-tts 命令；可直接用 python -m edge_tts",
+                "detail": f"模块在 {py}",
+                "python": py,
             }
         return {
             "name": name, "found": False, "path": None,
-            "version": None, "how": None, "detail": "未安装",
+            "version": None, "how": None,
+            "detail": "未安装" + (f"（检查的 Python: {py}）" if py else ""),
         }
 
     path = shutil.which(name)
@@ -154,17 +177,20 @@ def detect(name):
     }
 
 
-def try_install_edge_tts():
-    """尝试用 pip 安装 edge-tts。返回 (ok, message)。"""
-    py = _find_python()
+def try_install_pkg(name):
+    """用 pip 安装某个 python 包。返回 (ok, message)。"""
+    info = TOOL_INFO.get(name, {})
+    pkg = info.get("pip_name") or name
+    prefer = info.get("module")
+    py = _find_python(prefer_module=prefer) or _find_python()
     if not py:
-        return False, "没找到 Python，无法自动安装 edge-tts；请先安装 Python（勾选 Add to PATH）"
+        return False, f"没找到 Python，无法自动安装 {pkg}；请先安装 Python（勾选 Add to PATH）"
     # 用 python -m pip，保证装进"当前这个 python"，避免环境错位
-    code, text = _run([py, "-m", "pip", "install", "--upgrade", "edge-tts"])
+    code, text = _run([py, "-m", "pip", "install", "--upgrade", pkg])
     if code == 0:
-        return True, f"已用 {py} 安装 edge-tts"
+        return True, f"已用 {py} 安装 {pkg}"
     tail = (text or "").strip().splitlines()[-1:] or ["未知错误"]
-    return False, f"自动安装失败：{tail[0][:200]}"
+    return False, f"自动安装 {pkg} 失败：{tail[0][:200]}"
 
 
 def main():
@@ -178,7 +204,7 @@ def main():
     if args.tier:
         names = TIER_REQUIRES[args.tier]
     else:
-        names = ["ffmpeg", "ffprobe", "edge-tts", "arkcli"]
+        names = ["ffmpeg", "ffprobe", "edge-tts", "arkcli", "faster-whisper"]
 
     results = [detect(n) for n in names]
 
@@ -186,18 +212,23 @@ def main():
     if args.ensure:
         for r in results:
             if not r["found"] and TOOL_INFO.get(r["name"], {}).get("auto_installable"):
-                ok, msg = try_install_edge_tts()
+                ok, msg = try_install_pkg(r["name"])
                 installed_notes.append(msg)
                 if ok:
                     r.update(detect(r["name"]))
                     r["auto_installed"] = True
 
-    # 计算结论
-    missing = [r for r in results if not r["found"]]
-    auto_missing = [r for r in missing if TOOL_INFO.get(r["name"], {}).get("auto_installable")]
-    manual_missing = [r for r in missing if not TOOL_INFO.get(r["name"], {}).get("auto_installable")]
+    # 计算结论（optional 的缺失不算阻塞）
+    def is_optional(r):
+        return TOOL_INFO.get(r["name"], {}).get("optional", False)
 
-    if not missing:
+    missing = [r for r in results if not r["found"]]
+    blocking = [r for r in missing if not is_optional(r)]
+    optional_missing = [r for r in missing if is_optional(r)]
+    auto_missing = [r for r in blocking if TOOL_INFO.get(r["name"], {}).get("auto_installable")]
+    manual_missing = [r for r in blocking if not TOOL_INFO.get(r["name"], {}).get("auto_installable")]
+
+    if not blocking:
         verdict, code = "ok", 0
     elif manual_missing:
         verdict, code = "manual_required", 3
@@ -214,6 +245,7 @@ def main():
         "missing": [r["name"] for r in missing],
         "auto_missing": [r["name"] for r in auto_missing],
         "manual_missing": [r["name"] for r in manual_missing],
+        "optional_missing": [r["name"] for r in optional_missing],
         "notes": installed_notes,
         "python": _find_python(),
         "python_for_edge_tts": _find_python(prefer_module="edge_tts"),
@@ -245,7 +277,7 @@ def main():
         for n in installed_notes:
             print(f"  - {n}")
 
-    if missing:
+    if blocking:
         print("\n需要处理:")
         for r in manual_missing:
             info = TOOL_INFO[r["name"]]
@@ -258,6 +290,13 @@ def main():
         print("\n结论: 环境不全，补齐后才能继续。")
     else:
         print("\n结论: 当前档位依赖齐全，可以继续。")
+
+    if optional_missing:
+        print("\n可选增强（缺了不影响主流程）:")
+        for r in optional_missing:
+            info = TOOL_INFO[r["name"]]
+            print(f"  - {r['name']}：{info['desc']}")
+            print(f"    装它：{info['install']}")
 
     return code
 
