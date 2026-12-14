@@ -54,7 +54,15 @@ python <skill>/scripts/check_footage.py --dir "01-素材/录屏" --spec "01-素�
 - 露了账号名/路径/隐私，遮不住。
 - 录的是横屏但成片是竖屏，且主体横跨全宽。
 
+## 本步产物（缺一即未完成）
+
+| 产物 | 位置 | 说明 |
+|---|---|---|
+| 体检报告 | 屏上三色表 | 每段 ok/warn/fail + 原因 |
+| 补录单（仅当有 fail） | `01-素材/产出/补录单.md` | 写清多停几秒、拍哪个画面、文件名不变 |
+| 状态更新 | `.screen-demo-video/state.md` | 当前 3/4、是否可进 /edit |
+
 ## 收口
 
-全绿 → `[STEP DONE · 3/4] 素材可用，下一步 /edit`。
-有 fail → `[NEED INPUT · 3/4]` + 补录单。
+全绿 → `[STEP DONE · 3/4]` + 列出通过的素材，下一步 `/edit`。
+有 fail → `[NEED INPUT · 3/4]` + 补录单，不进 `/edit`。
