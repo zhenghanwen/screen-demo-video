@@ -1,6 +1,6 @@
-# /shoot —— 收素材 + 体检 + 补录单
+# /video-shoot —— 收素材 + 体检 + 补录单
 
-> 触发：用户把素材放进 `01-素材/` 后输入 `/shoot`。
+> 触发：用户把素材放进 `01-素材/` 后输入 `/video-shoot`。
 > 只做一件事：**判定素材能不能剪**，不合格就出补录单，不硬剪。
 
 ## 步骤
@@ -16,9 +16,9 @@ python <skill>/scripts/check_footage.py --dir "01-素材/录屏" --spec "01-素�
 
 | 判定 | 动作 |
 |---|---|
-| 全部 ok | 进 `/edit` |
+| 全部 ok | 进 `/video-edit` |
 | warn（停留 1–3s / 时长略短） | 可接受，剪辑用"2x + 定格"救，并在修改记录标注 |
-| fail（停留 <1s / 时长差 >20% / 分辨率低） | 出补录单，**不进 `/edit`** |
+| fail（停留 <1s / 时长差 >20% / 分辨率低） | 出补录单，**不进 `/video-edit`** |
 | fail 段数 >2 | 必须补录；不要试图靠定格救整片 |
 
 4. **出报告**：
@@ -60,9 +60,9 @@ python <skill>/scripts/check_footage.py --dir "01-素材/录屏" --spec "01-素�
 |---|---|---|
 | 体检报告 | 屏上三色表 | 每段 ok/warn/fail + 原因 |
 | 补录单（仅当有 fail） | `01-素材/产出/补录单.md` | 写清多停几秒、拍哪个画面、文件名不变 |
-| 状态更新 | `.screen-demo-video/state.md` | 当前 3/4、是否可进 /edit |
+| 状态更新 | `.screen-demo-video/state.md` | 当前 3/4、是否可进 /video-edit |
 
 ## 收口
 
-全绿 → `[STEP DONE · 3/4]` + 列出通过的素材，下一步 `/edit`。
-有 fail → `[NEED INPUT · 3/4]` + 补录单，不进 `/edit`。
+全绿 → `[STEP DONE · 3/4]` + 列出通过的素材，下一步 `/video-edit`。
+有 fail → `[NEED INPUT · 3/4]` + 补录单，不进 `/video-edit`。

@@ -73,7 +73,7 @@ diff -q SKILL.md "$HOME/.workbuddy/skills/screen-demo-video/SKILL.md" && echo �
 
 ```
 feat!: v4.0 流水线重排为四步（文章→视频）
-feat: 给 /edit 加封面尺寸校验
+feat: 给 /video-edit 加封面尺寸校验
 fix: 修复 check_deps 在无 Python 时崩溃
 docs: 更新 README 安装章节
 ```

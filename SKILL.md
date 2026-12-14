@@ -1,6 +1,6 @@
 ---
 name: screen-demo-video
-description: 把一篇现成的公众号文章做成一条可发布的视频——像"拿一本小说改编成片子"。四步流水线：/video-init 初始化 → /script 出「口播稿＋分镜＋素材需求清单」→ /shoot 收素材并体检 → /edit 剪辑出片。核心是把"要录什么"在录之前就写死（每条写明必须出现的画面与停留时长），避免录完才发现结果只闪 1 秒。适用于 WorkBuddy、Claude Code、Codex、Cursor。
+description: 把一篇现成的公众号文章做成一条可发布的视频——像"拿一本小说改编成片子"。四步流水线：/video-init 初始化 → /video-script 出「口播稿＋分镜＋素材需求清单」→ /video-shoot 收素材并体检 → /video-edit 剪辑出片。核心是把"要录什么"在录之前就写死（每条写明必须出现的画面与停留时长），避免录完才发现结果只闪 1 秒。适用于 WorkBuddy、Claude Code、Codex、Cursor。
 version: 4.0.0
 agent_created: true
 ---
@@ -16,9 +16,9 @@ agent_created: true
 | 步 | 你做什么 | AI 做什么 | 命令 | 完成判据 |
 |---|---|---|---|---|
 | 1 | 把文章放进 `01-素材/文档/` | 只做初始化：档位、画幅、依赖、建目录。**不读文章** | `/video-init` | 文章已在目录里、档位画幅齐、依赖 ok |
-| 2 | 确认"讲哪几段、砍哪几段" | 读文章 → 出拆本子 → **一次出：口播稿＋分镜表（含录制列）＋shotlist.json** | `/script` | 三份齐、你确认 |
-| 3 | **照分镜表录**，放进 `01-素材/录屏/` | **素材体检**：时长够不够、关键画面有没有出现、出现得晚不晚 | `/shoot` | 体检全绿，或按补录单补完 |
-| 4 | 看成片提意见 | 配音、字幕、图文页、裁切、变速、合成、封面 | `/edit` | 成片出、REVIEW |
+| 2 | 确认"讲哪几段、砍哪几段" | 读文章 → 出拆本子 → **一次出：口播稿＋分镜表（含录制列）＋shotlist.json** | `/video-script` | 三份齐、你确认 |
+| 3 | **照分镜表录**，放进 `01-素材/录屏/` | **素材体检**：时长够不够、关键画面有没有出现、出现得晚不晚 | `/video-shoot` | 体检全绿，或按补录单补完 |
+| 4 | 看成片提意见 | 配音、字幕、图文页、裁切、变速、合成、封面 | `/video-edit` | 成片出、REVIEW |
 
 `/ask-help` 随时问"我该干嘛"。
 
@@ -35,12 +35,15 @@ agent_created: true
 | 命令 | 用途 | 读哪份 |
 |---|---|---|
 | `/video-init` | 初始化：档位、画幅、依赖、目录 | `references/commands/video-init.md` |
-| `/script` | 文章 → 口播稿＋分镜表（含录制要求） | `references/commands/script.md` |
-| `/shoot` | 照分镜表收素材、体检、补录单 | `references/commands/shoot.md` |
-| `/edit` | 配音、字幕、图文页、合成、封面 | `references/commands/edit.md` |
+| `/video-script` | 文章 → 口播稿＋分镜表（含录制要求） | `references/commands/video-script.md` |
+| `/video-shoot` | 照分镜表收素材、体检、补录单 | `references/commands/video-shoot.md` |
+| `/video-edit` | 配音、字幕、图文页、合成、封面 | `references/commands/video-edit.md` |
 | `/ask-help` | 不知道下一步干嘛 | `references/commands/ask-help.md` |
 
-旧命令 `/brainstorming-with-docs`、`/next`、`/make` 已合并：要"对齐讲什么"走 `/script` 的第一段；要"出口播稿"就是 `/script` 的产出；要"制作"拆成 `/shoot` + `/edit`。老项目照旧能用，新项目按四步走。
+**四个命令统一带 `video-` 前缀**，输入 `/video` 就能列全，不会和别的 skill 的 `/edit`、`/script` 撞车。
+不带前缀的旧写法（`/script`、`/shoot`、`/edit`）仍作别名识别，但推荐带前缀。
+
+旧命令 `/brainstorming-with-docs`、`/next`、`/make` 已合并：要"对齐讲什么"走 `/video-script` 的第一段；要"出口播稿"就是 `/video-script` 的产出；要"制作"拆成 `/video-shoot` + `/video-edit`。老项目照旧能用，新项目按四步走。
 
 ## 读取指引
 

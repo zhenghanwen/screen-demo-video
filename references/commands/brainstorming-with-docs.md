@@ -1,4 +1,4 @@
-> **v4.0 起已并入 `/script`**：本文件仅作旧项目参考。新的做法是先出「拆本子方案」，再一次性产出「口播稿＋分镜＋素材清单」，见 `references/pipeline.md` 第②步。
+> **v4.0 起已并入 `/video-script`**：本文件仅作旧项目参考。新的做法是先出「拆本子方案」，再一次性产出「口播稿＋分镜＋素材清单」，见 `references/pipeline.md` 第②步。
 
 # /brainstorming-with-docs 对齐定稿
 

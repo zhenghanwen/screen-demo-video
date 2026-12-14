@@ -5,12 +5,17 @@
 
 ## [Unreleased]
 
+### Changed
+- 四个命令统一加 `video-` 前缀：`/video-init`、`/video-script`、`/video-shoot`、`/video-edit`。
+  理由：`/script`、`/edit` 太通用，容易与其它 skill 撞名或找不到；统一前缀后输入 `/video` 即可列全。
+  命令文档同步改名（`references/commands/video-*.md`），旧写法保留为别名。
+
 ## [4.0.0] - 2026-12-14
 
 ### Changed（破坏性）
-- **流水线重排为四步**，对齐"文章 → 视频"的改编心智：`/video-init` → `/script` → `/shoot` → `/edit`。
+- **流水线重排为四步**，对齐"文章 → 视频"的改编心智：`/video-init` → `/video-script` → `/video-shoot` → `/video-edit`。
 - `/video-init` **不再读文章**：只问档位画幅、查环境、建目录，然后让用户把文章放进 `01-素材/文档/`。
-- 旧命令合并/拆分：`/brainstorming-with-docs` 与 `/next` 并入 `/script`；`/make` 拆成 `/shoot` + `/edit`。旧命令文件保留并标注「已被替代」，老项目仍可用。
+- 旧命令合并/拆分：`/brainstorming-with-docs` 与 `/next` 并入 `/video-script`；`/make` 拆成 `/video-shoot` + `/video-edit`。旧命令文件保留并标注「已被替代」，老项目仍可用。
 
 ### Added
 - `references/shotlist.md`：**素材清单（拍摄单）六项规范**与合格判定——录什么 / 必须出现 / 必须停留 / 必须避免 / 时长要求 / 存成什么。

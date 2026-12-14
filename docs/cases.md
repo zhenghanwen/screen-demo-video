@@ -17,9 +17,9 @@
 把视频丢进 `01-素材/录屏/`，然后：
 
 ```
-/script → 先拆本子：讲哪几段、砍哪几段
+/video-script → 先拆本子：讲哪几段、砍哪几段
 确认后一次出：口播稿 + 分镜 + 素材清单（A 档用于对齐你实际说了什么）
-/shoot 体检素材 → /edit 转竖、烧字幕、去首尾静音、音量归一
+/video-shoot 体检素材 → /video-edit 转竖、烧字幕、去首尾静音、音量归一
 ```
 
 **产出**：1080×1920 竖版成片 + SRT 字幕 + 3:4 封面 + 抖音文案。
@@ -37,9 +37,9 @@
 把录屏丢进 `01-素材/录屏/`，然后：
 
 ```
-/script → 拆本子 + 口播稿
-/shoot → 体检素材
-/edit → edge-tts 自动配音 + 字幕 + 拼片 + 封面
+/video-script → 拆本子 + 口播稿
+/video-shoot → 体检素材
+/video-edit → edge-tts 自动配音 + 字幕 + 拼片 + 封面
 ```
 
 **产出**：1920×1080 横版成片（AI 配音）+ SRT + 封面 + 公众号文案。**全程 0 元，不需要任何 API Key。**
@@ -54,7 +54,7 @@
 /video-init → 档位 C，公众号横版
 ```
 
-需要 arkcli + 火山方舟凭证。然后同样的流程，`/edit` 时用固定音色 `zh_male_shaonianzixin_uranus_bigtts` 配音，Seedream 生封面。
+需要 arkcli + 火山方舟凭证。然后同样的流程，`/video-edit` 时用固定音色 `zh_male_shaonianzixin_uranus_bigtts` 配音，Seedream 生封面。
 
 **产出**：音色统一的横版成片 + Seedream 封面 + 发布文案。**用你自己的火山方舟额度。**
 

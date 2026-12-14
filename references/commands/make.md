@@ -1,4 +1,4 @@
-> **v4.0 起已拆成两步**：先 `/shoot`（收素材＋体检），再 `/edit`（配音·字幕·合成·封面）。本文件仅作旧项目参考，新流程见 `references/commands/shoot.md` 与 `edit.md`。
+> **v4.0 起已拆成两步**：先 `/video-shoot`（收素材＋体检），再 `/video-edit`（配音·字幕·合成·封面）。本文件仅作旧项目参考，新流程见 `references/commands/video-shoot.md` 与 `edit.md`。
 
 # /make 开始制作
 

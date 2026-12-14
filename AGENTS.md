@@ -10,8 +10,8 @@
 **输入一篇文章，输出一条片子。** 像把小说改编成电影：先拆本子，再开拍摄单，你按单拍，AI 剪。
 
 ```
-/video-init（初始化；你把文章放进 01-素材/文档/）→ /script（拆本子→口播稿＋分镜表）
-→ /shoot（收素材·体检·补录单）→ /edit（配音·字幕·合成·封面）
+/video-init（初始化；你把文章放进 01-素材/文档/）→ /video-script（拆本子→口播稿＋分镜表）
+→ /video-shoot（收素材·体检·补录单）→ /video-edit（配音·字幕·合成·封面）
 ```
 
 **用户的一切都在 `01-素材/`，其余是 AI 工作区。**
@@ -61,7 +61,7 @@ python scripts/init_project.py "<项目根目录>" --tier <A/B/C> --aspect <hori
 
 ### 第一步到这儿就结束（不读文章）
 
-**不要在这里通读文章、不要出拆本子方案。** 读文章属于第二步 `/script`。
+**不要在这里通读文章、不要出拆本子方案。** 读文章属于第二步 `/video-script`。
 
 只告诉用户：
 
@@ -70,12 +70,12 @@ python scripts/init_project.py "<项目根目录>" --tier <A/B/C> --aspect <hori
 已记录：档位 <A/B/C> · <平台 画幅>
 环境：ffmpeg <版本>；<其它>
 项目目录：<绝对路径>
-请你把文章放进 01-素材/文档/，放好回 /script，我来拆本子、写口播稿和分镜表（含录制要求）。
+请你把文章放进 01-素材/文档/，放好回 /video-script，我来拆本子、写口播稿和分镜表（含录制要求）。
 ```
 
 ---
 
-## 2. 第二步：`/script`（最关键）
+## 2. 第二步：`/video-script`（最关键）
 
 **一次产出三份文件，缺一不进下一步。分镜表就是拍摄单，不单独产素材清单。**
 
@@ -93,7 +93,7 @@ python scripts/init_project.py "<项目根目录>" --tier <A/B/C> --aspect <hori
 
 ---
 
-## 3. 第三步：`/shoot`
+## 3. 第三步：`/video-shoot`
 
 用户把素材放进 `01-素材/{录屏,截图}/` 后：
 
@@ -104,15 +104,15 @@ python scripts/check_footage.py --dir "01-素材/录屏" \
 
 | 判定 | 动作 |
 |---|---|
-| ok | 进 `/edit` |
+| ok | 进 `/video-edit` |
 | warn（关键画面停留 1–3s / 时长略短） | 可接受，剪辑定格救，记一条修改记录 |
-| fail（停留 <1s / 时长差 >20% / 分辨率低） | **出补录单，不进 `/edit`** |
+| fail（停留 <1s / 时长差 >20% / 分辨率低） | **出补录单，不进 `/video-edit`** |
 
 补录单必须写清：多停几秒、要拍到哪个画面（用画面里的字描述）、文件名不变。
 
 ---
 
-## 4. 第四步：`/edit`
+## 4. 第四步：`/video-edit`
 
 顺序固定：配音 → 时间轴 → 画面 → 字幕 → 合成 → 封面 → 自检。
 
@@ -121,7 +121,7 @@ python scripts/check_footage.py --dir "01-素材/录屏" \
 - 字幕：只烧录屏段；白字 + 纯黑描边 `&H00000000`、`Outline≈1.2`、无底带。
 - 音量：均值 ≈ −20dB、峰值 −3～−5dB。
 
-细节见 `editing.md` 与 `references/commands/edit.md`。
+细节见 `editing.md` 与 `references/commands/video-edit.md`。
 
 ---
 

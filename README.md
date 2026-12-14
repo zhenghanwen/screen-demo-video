@@ -15,7 +15,7 @@
 ---
 
 ```
-/video-init → 放文章 → /script → /shoot → /edit → 改
+/video-init → 放文章 → /video-script → /video-shoot → /video-edit → 改
 ```
 
 **输入一篇写好的文章，输出一条片子。** 像把小说改编成电影：先拆本子，再开一张拍摄清单（每段录什么、结果要停几秒），你照着拍，AI 照着剪。每一步等你确认才往下走。适用于 WorkBuddy、Claude Code、Codex、Cursor 等支持 skill 的 Agent。
@@ -79,9 +79,9 @@ Agent 会自己克隆、放对位置、检查依赖。装完直接用 `/video-in
 | 命令 | 作用 |
 |---|---|
 | `/video-init` | 定档位、画幅，查环境、建目录（不读文章） |
-| `/script` | 先拆本子，再出「口播稿＋分镜＋素材清单」 |
-| `/shoot` | 收素材、体检、出补录单 |
-| `/edit` | 配音、字幕、图文页、合成、封面 |
+| `/video-script` | 先拆本子，再出「口播稿＋分镜＋素材清单」 |
+| `/video-shoot` | 收素材、体检、出补录单 |
+| `/video-edit` | 配音、字幕、图文页、合成、封面 |
 
 卡住随时 `/ask-help`。
 

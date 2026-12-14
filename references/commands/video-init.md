@@ -82,11 +82,11 @@ python scripts/check_deps.py --tier <A/B/C> --ensure --json
 环境已就绪：ffmpeg <版本/路径>；<edge-tts …>。
 已建好项目目录：<绝对路径>。
 请你把文章放进 01-素材/文档/（md/txt/pdf 都行）。
-放好回复「/script」，我来拆本子、写口播稿和分镜表。
+放好回复「/video-script」，我来拆本子、写口播稿和分镜表。
 约定在 .screen-demo-video/config.md，上下文在 AGENTS.md。
 ```
 
-**初始化完成后，等用户把文章放进 `01-素材/文档/`，再进入 `/script`。这一步不读文章。** 档位/画幅要改，直接改 config.md，重发 STEP DONE。
+**初始化完成后，等用户把文章放进 `01-素材/文档/`，再进入 `/video-script`。这一步不读文章。** 档位/画幅要改，直接改 config.md，重发 STEP DONE。
 
 ## 本步产物（缺一即未完成）
 
@@ -106,4 +106,4 @@ python scripts/check_deps.py --tier <A/B/C> --ensure --json
 - [ ] `.screen-demo-video/config.md` 存在，含档位、画幅、依赖路径
 - [ ] `.screen-demo-video/state.md` 存在
 - [ ] 项目根 `AGENTS.md` 存在
-- [ ] 已输出 STEP DONE 并告诉用户把文章放进 `01-素材/文档/`、下一步是 `/script`
+- [ ] 已输出 STEP DONE 并告诉用户把文章放进 `01-素材/文档/`、下一步是 `/video-script`
