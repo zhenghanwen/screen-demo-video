@@ -83,11 +83,11 @@ python scripts/check_deps.py --tier <A/B/C> --ensure --json
 已建好项目目录：<绝对路径>。
 请你把素材放进 01-素材/：
  录屏/ → mp4；截图/ → png/jpg；文档/ → md/表格；产出/ → 已有的定稿或想法
-放好回复「/brainstorming-with-docs」，我们先把这条视频讲什么对齐。
+放好回复「/script」，我来拆本子、写口播稿和素材清单。
 约定在 .screen-demo-video/config.md，上下文在 AGENTS.md。
 ```
 
-**初始化完成后，等用户放好素材，再进入 `/brainstorming-with-docs`。** 档位/画幅要改，直接改 config.md，重发 INIT DONE。
+**初始化完成后，等用户把文章放进 `01-素材/文档/`，再进入 `/script`。这一步不读文章。** 档位/画幅要改，直接改 config.md，重发 INIT DONE。
 
 ## 完成判据（全部满足才算 STEP 0 完成）
 
@@ -98,4 +98,4 @@ python scripts/check_deps.py --tier <A/B/C> --ensure --json
 - [ ] `.screen-demo-video/config.md` 存在，含档位、画幅、依赖路径
 - [ ] `.screen-demo-video/state.md` 存在
 - [ ] 项目根 `AGENTS.md` 存在
-- [ ] 已输出 INIT DONE 并告诉用户下一步是 `/brainstorming-with-docs`
+- [ ] 已输出 STEP DONE 并告诉用户把文章放进 `01-素材/文档/`、下一步是 `/script`

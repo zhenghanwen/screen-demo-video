@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v3.3.0-orange" alt="Version"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v4.0.0-orange" alt="Version"></a>
   <img src="https://img.shields.io/badge/platform-WorkBuddy%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor-6e40c9" alt="Platform">
   <img src="https://img.shields.io/badge/lang-中文-red" alt="Language">
 </p>
@@ -15,10 +15,10 @@
 ---
 
 ```
-/video-init → 放素材 → /brainstorming-with-docs → /next → /make → 改
+/video-init → 放文章 → /script → /shoot → /edit → 改
 ```
 
-一条命令流水线，每一步等你确认才往下走。适用于 WorkBuddy、Claude Code、Codex、Cursor 等支持 skill 的 Agent。
+**输入一篇写好的文章，输出一条片子。** 像把小说改编成电影：先拆本子，再开一张拍摄清单（每段录什么、结果要停几秒），你照着拍，AI 照着剪。每一步等你确认才往下走。适用于 WorkBuddy、Claude Code、Codex、Cursor 等支持 skill 的 Agent。
 
 ---
 
@@ -54,7 +54,9 @@ Agent 会自己克隆、放对位置、检查依赖。装完直接用 `/video-in
 | 拼片 / 变速 / 音量归一 | 多场景拼接，音画同步变速，-16 LUFS 统一响度 |
 | 删语气词（嗯/啊） | 零安装可用；装 faster-whisper 可全自动 |
 | 封面 / 发布文案 | C 档 AI 生图；标题、简介、话题、AI 声明 |
-| 定稿 / 口播稿 / AI 配音 | 六层追问对齐内容，一句一画面，edge-tts 免费配音 |
+| 拆本子 / 口播稿 / 素材清单 | 从文章拆出讲法，一次给出分镜与拍摄单 |
+| 素材体检 | 自动判素材能不能剪，不合格给补录单 |
+| AI 配音 | edge-tts 免费，或 arkcli 固定音色 |
 
 完整能力、命令细节、边界（做不到什么）见 **[能做什么](docs/features.md)**。
 
@@ -72,15 +74,16 @@ Agent 会自己克隆、放对位置、检查依赖。装完直接用 `/video-in
 
 ---
 
-## 五条命令
+## 四个命令
 
 | 命令 | 作用 |
 |---|---|
-| `/video-init` | 定档位、画幅，查环境、建目录 |
-| `/brainstorming-with-docs` | 对齐"讲什么"，产出定稿 |
-| `/next` | 基于定稿写口播稿 |
-| `/make` | 配音、字幕、合成、拼片、封面 |
-| `/ask-help` | 卡住时告诉你现在该做什么 |
+| `/video-init` | 定档位、画幅，查环境、建目录（不读文章） |
+| `/script` | 先拆本子，再出「口播稿＋分镜＋素材清单」 |
+| `/shoot` | 收素材、体检、出补录单 |
+| `/edit` | 配音、字幕、图文页、合成、封面 |
+
+卡住随时 `/ask-help`。
 
 原理、目录结构、流水线细节见 **[怎么工作](docs/workflow.md)**。
 
