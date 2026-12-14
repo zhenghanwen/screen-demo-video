@@ -57,6 +57,8 @@ def main():
                     help="原地覆盖并删除目标中源码已不存在的文件（开发循环用）")
     ap.add_argument("--dest", default=None,
                     help="目标目录；默认 ~/.workbuddy/skills/screen-demo-video")
+    ap.add_argument("--commands-dest", default=None,
+                    help="斜杠命令目录；默认 ~/.codebuddy/commands（/ 下拉里能补全）")
     args = ap.parse_args()
 
     src = Path(__file__).resolve().parent
@@ -91,9 +93,24 @@ def main():
 
     shutil.copytree(src, dest, dirs_exist_ok=True, ignore=ignore)
 
+    # 斜杠命令装到用户级命令目录，否则 / 下拉里看不到 /video-*（skill 内部命令不会自动注册）
+    cmd_src = src / "commands"
+    cmd_dest = Path(args.commands_dest).expanduser().resolve() if args.commands_dest \
+        else Path.home() / ".codebuddy" / "commands"
+    installed_cmds = []
+    if cmd_src.is_dir():
+        cmd_dest.mkdir(parents=True, exist_ok=True)
+        for f in sorted(cmd_src.glob("*.md")):
+            shutil.copy2(f, cmd_dest / f.name)
+            installed_cmds.append(f"/{f.stem}")
+
     print(f"✓ 已安装到：{dest}")
     print(f"  确认能看到 SKILL.md：{'是' if (dest / 'SKILL.md').exists() else '否'}")
-    print("  下一步：重启你的 Agent，然后输入 /video-init")
+    if installed_cmds:
+        print(f"✓ 斜杠命令已装到：{cmd_dest}")
+        print(f"  {', '.join(installed_cmds)}")
+        print("  （输入 / 应该能补全；若没有，重启 Agent 或重开任务）")
+    print("  下一步：输入 /video-init")
     return 0
 
 

@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+### Added
+- `commands/video-{init,script,shoot,edit}.md`：四个**用户级斜杠命令**，由安装脚本装到
+  `~/.codebuddy/commands/`。原因：WorkBuddy 的 `/` 下拉只补全注册过的命令，
+  写在 SKILL.md 里的 `/video-*` 只是文字约定，不会出现在下拉里。
+- `install_windows.py` 新增 `--commands-dest`，安装时一并部署斜杠命令。
+
 ### Changed
 - 四个命令统一加 `video-` 前缀：`/video-init`、`/video-script`、`/video-shoot`、`/video-edit`。
   理由：`/script`、`/edit` 太通用，容易与其它 skill 撞名或找不到；统一前缀后输入 `/video` 即可列全。

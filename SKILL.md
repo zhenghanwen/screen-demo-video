@@ -24,14 +24,24 @@ agent_created: true
 
 **这一步为什么这样切**：第 2 步把"要录什么"写死，第 3 步才有得对照。素材需求不提前定，录出来的东西十有八九不能用——这是本 skill 上一版最大的问题。
 
-## 命令怎么输入（容易误会的一点）
+## 命令怎么输入
 
-**这四条是 skill 内部的文字命令，不是注册到 `/` 下拉里的独立命令。**
+四个命令**两种进入方式**：
 
-- 输入框打 `/` 或 `/vid`，下拉只列**技能名**——你会看到 `screen-demo-video`，但**不会**看到 `/video-init` / `/video-script` 这些条目。这是正常的，不代表没装上。
-- 直接打完整命令回车即可：`/video-init`、`/video-script`、`/video-shoot`、`/video-edit`。AI 读到这段文本会按命令执行。
-- 更稳的写法（自然语言）：`用 screen-demo-video 初始化`、`用 screen-demo-video 出剧本`。
-- **判断装没装好，看下拉里有没有 `screen-demo-video` 这个技能名**，而不是看有没有那四个命令。
+**1. 斜杠补全（推荐）**——输入 `/video` 会补全 `/video-init`、`/video-script`、`/video-shoot`、`/video-edit`。
+这四个是仓库 `commands/*.md` 定义、由 `install_windows.py` 装到 `~/.codebuddy/commands/` 的**用户级斜杠命令**。
+
+> WorkBuddy 的 `/` 下拉只补全**注册过的命令**（内置 / 用户级 / 项目级）。写在 SKILL.md 里的 `/xxx` 只是文字约定，不会自动出现在下拉里——这就是"技能已装好但斜杠找不到命令"的原因。
+
+**2. 自然语言**——`用 screen-demo-video 初始化`、`用 screen-demo-video 出剧本`。
+
+**斜杠里补不出来怎么办**：说明命令没装到位，跑一次
+
+```bash
+python install_windows.py --sync
+```
+
+它会同时更新技能目录和 `~/.codebuddy/commands/`。装完重开任务，`/` 里就能看到。
 
 ---
 
