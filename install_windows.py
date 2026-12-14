@@ -77,9 +77,12 @@ def main():
             print(f"⚠ 目标已存在：{dest}")
             print("  更新请加 --sync（原地覆盖）或 --force（先备份），或手动删除后重跑。")
             return 3
-        backup = dest.with_name(f"{SKILL_NAME}.bak.{datetime.now():%Y%m%d%H%M%S}")
+        # 备份必须放技能目录外，否则 .bak 目录会被 Agent 当成第二个技能扫描（重名）
+        backup_root = dest.parent.parent / "skill-backups"
+        backup_root.mkdir(parents=True, exist_ok=True)
+        backup = backup_root / f"{SKILL_NAME}.bak.{datetime.now():%Y%m%d%H%M%S}"
         shutil.move(str(dest), str(backup))
-        print(f"已备份旧版本到：{backup}")
+        print(f"已备份旧版本到：{backup}（技能目录外，不会被当成技能）")
 
     dest.mkdir(parents=True, exist_ok=True)
 
